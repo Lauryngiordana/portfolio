@@ -946,6 +946,13 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
 .career__list li:hover .c-tasks li::before{background:var(--plum)}
 @media (max-width:700px){.c-tasks{grid-template-columns:1fr}}
 
+/* Bandeaux de compétences : se replient en descendant, reviennent en remontant */
+@media (min-width:641px){
+  .skillband{max-height:80px;transition:max-height .55s var(--ease),opacity .4s var(--ease)}
+  .top.is-compact .skillband{max-height:0;opacity:0;box-shadow:none}
+}
+@media (max-width:1500px){.nav.is-solid{padding-top:10px;padding-bottom:4px}}
+
 </style>
 </head>
 <body>
@@ -1121,7 +1128,7 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
   <p class="kicker reveal">Itinéraire</p>
   <h2 class="headline reveal">Six ans,<br><em>cinq chapitres</em></h2>
   <ol class="career__list">
-    <li class="reveal"><span class="c-n">Chapitre V</span><span class="c-year">Mars 2025 — Juil. 2026</span><div><h3>Chargée de communication</h3><p class="c-house">La Fabri'K Conseils <span>· CDD</span></p><ul class="c-tasks"><li>Création de supports print et digitaux</li><li>Conception de la ligne éditoriale et conseil</li><li>Relation commerciale</li><li>Conception de sites</li><li>Campagnes emailing et newsletters</li><li>Suivi des performances, veille et reporting</li><li>Organisation et coordination de rencontres entre professionnels</li></ul></div></li>
+    <li class="reveal"><span class="c-n">Chapitre V</span><span class="c-year">Mars 2025 — Juil. 2026</span><div><h3>Chargée de communication</h3><p class="c-house">La Fabri'K Conseils <span>· CDD</span></p><ul class="c-tasks"><li>Création de supports print et digitaux</li><li>Conception de la ligne éditoriale et conseil</li><li>Conception de sites</li><li>Relation commerciale</li><li>Campagnes emailing, suivi des performances et reporting</li><li>Organisation et coordination de rencontres entre professionnels</li></ul></div></li>
     <li class="reveal c-diploma"><span class="c-n">Chapitre IV</span><span class="c-year">2025</span><div><h3><em>Master Expert en marketing digital</em></h3><p class="c-house">Diplômée</p></div></li>
     <li class="reveal"><span class="c-n">Chapitre III</span><span class="c-year">Janv. 2023 — Déc. 2024</span><div><h3>Chargée d'édition et de communication</h3><p class="c-house">Propriétés le Figaro <span>· Alternance</span></p><ul class="c-tasks"><li>Coordination du magazine, de sa conception à sa réalisation finale</li><li>Distribution et promotion du magazine</li><li>Restructuration de la ligne éditoriale des réseaux sociaux</li><li>Gestion des partenariats</li><li>Création de supports print et digitaux</li><li>Organisation et coordination d'événements de prestige</li></ul></div></li>
     <li class="reveal"><span class="c-n">Chapitre II</span><span class="c-year">2023</span><div><h3>Community manager</h3><p class="c-house">Paris Design District <span>· Alternance</span></p><ul class="c-tasks"><li>Gestion des réseaux sociaux</li><li>Ligne éditoriale et calendrier de publication</li><li>Création et publication des contenus</li><li>Shootings photo et vidéos</li><li>Animation de la communauté</li></ul></div></li>
@@ -1376,6 +1383,19 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
   const topEl = document.querySelector('.top');
   const setTopH = () => topEl && document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
   setTopH(); window.addEventListener('resize', setTopH); if (document.fonts) document.fonts.ready.then(setTopH);
+
+  // Bandeaux : repli au défilement vers le bas, retour en remontant
+  const topBar = document.querySelector('.top');
+  if (topBar) {
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < 300) topBar.classList.remove('is-compact');
+      else if (y > lastY + 6) topBar.classList.add('is-compact');
+      else if (y < lastY - 6) topBar.classList.remove('is-compact');
+      lastY = y;
+    }, { passive: true });
+  }
 
   // Menu mobile
   const menuBtn = document.querySelector('.nav__menu');
