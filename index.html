@@ -10,7 +10,7 @@
 <meta property="og:title" content="Lauryn Giordana — Portfolio">
 <meta property="og:description" content="Chargée de communication, d'édition et de projets. En recherche d'un CDI ou CDD à Paris.">
 <meta property="og:url" content="https://lauryngiordana.github.io/portfolio/">
-<meta property="og:image" content="https://lauryngiordana.github.io/portfolio/apercu.jpg">
+<meta property="og:image" content="https://lauryngiordana.github.io/portfolio/26a66528-caab-4874-a071-199a598a81f3.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -410,19 +410,19 @@ em{font-family:var(--serif);font-weight:400}
 .quote em{font-style:italic;color:var(--plum)}
 
 /* ---------- Carrière ---------- */
-.career__list li{
+.career__list > li{
   display:grid;grid-template-columns:130px 150px minmax(0,1fr);gap:24px;align-items:baseline;
   padding:clamp(24px,3vw,38px) 0;border-top:1px solid var(--line);transition:background .5s,padding .6s var(--ease);
 }
-.career__list li:last-child{border-bottom:1px solid var(--line)}
-.career__list li:hover{background:var(--bone);padding-left:18px;padding-right:18px}
+.career__list > li:last-child{border-bottom:1px solid var(--line)}
+.career__list > li:hover{background:var(--bone);padding-left:18px;padding-right:18px}
 .c-n{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--green)}
 .c-year{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--plum)}
 .career__list h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.8vw,42px);line-height:1.05}
 .c-house{font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:10px}
 .c-house span{color:var(--grey)}
 .c-desc{font-size:14.5px;color:#3c3639;margin-top:10px;max-width:56ch}
-@media (max-width:860px){.career__list li{grid-template-columns:1fr;gap:6px}}
+@media (max-width:860px){.career__list > li{grid-template-columns:1fr;gap:6px}}
 
 /* ---------- Savoir-faire ---------- */
 .skills{background:var(--bone)}
@@ -886,6 +886,66 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
   .skills-static ul.soft li{background:var(--sage-tint);color:#4c5733;font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.06em}
 }
 
+/* ---------- Menu : vraie barre de navigation ---------- */
+.nav__menu{display:none}
+.nav .tabs__list{justify-self:center;width:max-content;max-width:100%;gap:2px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(18,16,18,.06)}
+.nav .tabs__list a{padding:9px 14px;border-radius:999px;letter-spacing:.12em;color:var(--ink);transition:background .35s var(--ease),color .35s}
+.nav .tabs__list a::after{display:none}
+.nav .tabs__list a span{color:var(--green)}
+.nav .tabs__list a:hover{background:var(--bone);color:var(--plum)}
+.nav .tabs__list a.is-active{background:var(--plum);color:#fff}
+.nav .tabs__list a.is-active span{color:#e8cfe0}
+.nav .tabs__list a.is-done span{color:var(--green)}
+@media (max-width:1500px){.nav .tabs__list{grid-column:1/-1;grid-row:2;margin:0 auto 4px}}
+@media (max-width:1180px){.nav .tabs__list{mask-image:none;-webkit-mask-image:none}}
+
+/* Mobile : bouton Menu + liste déroulante */
+@media (max-width:900px){
+  .nav{grid-template-columns:1fr auto auto;padding:10px var(--pad)}
+  .nav__menu{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+  .nav__menu:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+  .nav__burger{display:flex;flex-direction:column;gap:3px;width:14px}
+  .nav__burger i{display:block;height:1.5px;background:currentColor;border-radius:2px;transition:transform .4s var(--ease),opacity .3s}
+  .nav__menu[aria-expanded="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+  .nav__menu[aria-expanded="true"] .nav__burger i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}
+  .nav__menu[aria-expanded="true"] .nav__burger i:nth-child(2){opacity:0}
+  .nav__menu[aria-expanded="true"] .nav__burger i:nth-child(3){transform:translateY(-4.5px) rotate(-45deg)}
+  .nav .tabs__list{display:none;grid-column:1/-1;grid-row:2;width:100%;margin:6px 0 4px;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border-radius:20px;box-shadow:0 20px 40px rgba(18,16,18,.12);overflow:visible}
+  .nav .tabs__list.is-open{display:flex;animation:menuIn .35s var(--ease)}
+  .nav .tabs__list a{justify-content:flex-start;gap:14px;padding:12px 16px;border-radius:14px;font-family:var(--serif);font-size:19px;letter-spacing:0;text-transform:none}
+  .nav .tabs__list a span{font-size:13px;min-width:20px}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+}
+@media (max-width:420px){.nav__cv{padding:9px 11px;letter-spacing:.12em}.nav__where{display:none}}
+
+/* Boîte à outils & langues (Portrait) */
+.toolbox{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(18px,3vw,40px);margin-top:clamp(28px,3vw,44px);padding:22px 24px;border-radius:var(--r);background:#fff;box-shadow:0 10px 30px rgba(18,16,18,.05)}
+.toolbox__label{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--plum);margin-bottom:12px}
+.toolbox__col--lang .toolbox__label{color:var(--green)}
+.toolbox__tools{display:flex;flex-wrap:wrap;gap:7px}
+.toolbox__tools li{padding:6px 13px;border-radius:999px;background:var(--plum-tint);font-family:var(--serif);font-style:italic;font-size:14px;color:var(--plum)}
+.toolbox__langs{display:grid;gap:8px}
+.toolbox__langs li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 14px;border-radius:12px;background:var(--sage-tint)}
+.toolbox__langs b{font-family:var(--serif);font-weight:400;font-size:17px}
+.toolbox__langs span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#4c5733}
+@media (max-width:640px){.toolbox{grid-template-columns:1fr;padding:20px}}
+
+/* Coordonnées dans la carte En aparté */
+.perso__foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 30px 28px;padding:16px 20px;border-radius:18px;background:var(--ink);color:#fff}
+.perso__foot-label{font-family:var(--serif);font-style:italic;font-size:20px;color:#e8cfe0}
+.perso__links{display:flex;flex-wrap:wrap;gap:8px}
+.perso__links a{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:11px;letter-spacing:.06em;color:#fff;transition:background .35s,color .35s,border-color .35s}
+.perso__links a:hover{background:#fff;color:var(--plum);border-color:#fff}
+.perso__links a:focus-visible{outline:2px solid #e8cfe0;outline-offset:2px}
+@media (max-width:640px){.perso__foot{margin:0 18px 18px}}
+
+/* Missions par poste */
+.c-tasks{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;max-width:720px}
+.c-tasks li{position:relative;padding-left:16px;font-size:14px;line-height:1.5;color:#3c3639}
+.c-tasks li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--plum-soft)}
+.career__list li:hover .c-tasks li::before{background:var(--plum)}
+@media (max-width:700px){.c-tasks{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -894,7 +954,7 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
 <div class="top">
 <header class="nav">
   <a href="#accueil" class="nav__brand"><span class="nav__name">Lauryn Giordana</span><span class="nav__where" aria-live="polite">Partie <b data-chap-num>01</b> / 08 · <i data-chap-name>Couverture</i></span></a>
-  <nav class="tabs__list" aria-label="Parties du portfolio">
+  <nav class="tabs__list" id="menu-list" aria-label="Menu du portfolio">
     <a href="#accueil" data-tab="accueil"><span>01</span>Couverture</a>
     <a href="#edito" data-tab="edito"><span>02</span>Édito</a>
     <a href="#portrait" data-tab="portrait"><span>03</span>Portrait</a>
@@ -904,6 +964,7 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
     <a href="#portfolio" data-tab="portfolio"><span>07</span>Réalisations</a>
     <a href="#contact" data-tab="contact"><span>08</span>Contact</a>
   </nav>
+  <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu-list"><span class="nav__burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
   <a href="CV-Lauryn-Giordana.pdf" target="_blank" rel="noopener" class="nav__cv">Mon CV <span aria-hidden="true">↗</span></a>
 </header>
 <div class="skillband" aria-label="Compétences">
@@ -1034,7 +1095,17 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
 
     </div>
   </div>
-        <div class="skills-static">
+        <div class="toolbox reveal">
+        <div class="toolbox__col">
+          <p class="toolbox__label">Boîte à outils</p>
+          <ul class="toolbox__tools"><li>Suite Adobe</li><li>Canva</li><li>Meta Business Suite</li><li>Pack Office</li><li>Outils d'emailing</li><li>Google Ads</li></ul>
+        </div>
+        <div class="toolbox__col toolbox__col--lang">
+          <p class="toolbox__label">Langues</p>
+          <ul class="toolbox__langs"><li><b>Anglais</b><span>Intermédiaire</span></li><li><b>Espagnol</b><span>Intermédiaire</span></li></ul>
+        </div>
+      </div>
+      <div class="skills-static">
         <p class="skills-static__label">Hard skills</p>
         <ul><li>Gestion de projet</li><li>Rétroplanning</li><li>Coordination de prestataires</li><li>Ligne éditoriale</li><li>Création de supports print</li><li>Contenus digitaux</li><li>Community management</li><li>Identité visuelle</li><li>Analyse de performances</li><li>Marketing digital</li><li>Événementiel</li><li>Canva</li></ul>
         <p class="skills-static__label skills-static__label--soft">Soft skills</p>
@@ -1050,11 +1121,11 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
   <p class="kicker reveal">Itinéraire</p>
   <h2 class="headline reveal">Six ans,<br><em>cinq chapitres</em></h2>
   <ol class="career__list">
-    <li class="reveal"><span class="c-n">Chapitre V</span><span class="c-year">2025 — 2026</span><div><h3>Chargée de communication</h3><p class="c-house">La Fabri'K Conseils <span>· CDD</span></p><p class="c-desc">Création de contenus, de supports print (flyers, cartes de visite) et de présentations, conception de sites, relation commerciale. Organisation et coordination de rencontres entre commerciaux pour faire connaître le service.</p></div></li>
+    <li class="reveal"><span class="c-n">Chapitre V</span><span class="c-year">Mars 2025 — Juil. 2026</span><div><h3>Chargée de communication</h3><p class="c-house">La Fabri'K Conseils <span>· CDD</span></p><ul class="c-tasks"><li>Création de supports print et digitaux</li><li>Conception de la ligne éditoriale et conseil</li><li>Relation commerciale</li><li>Conception de sites</li><li>Campagnes emailing et newsletters</li><li>Suivi des performances, veille et reporting</li><li>Organisation et coordination de rencontres entre professionnels</li></ul></div></li>
     <li class="reveal c-diploma"><span class="c-n">Chapitre IV</span><span class="c-year">2025</span><div><h3><em>Master Expert en marketing digital</em></h3><p class="c-house">Diplômée</p></div></li>
-    <li class="reveal"><span class="c-n">Chapitre III</span><span class="c-year">2023 — 2025</span><div><h3>Chargée d'édition et de communication</h3><p class="c-house">Propriétés le Figaro <span>· Alternance</span></p><p class="c-desc">Coordination des étapes de conception du magazine, de la préparation des contenus au bon à tirer. Ligne éditoriale Instagram, supports print et événementiels, dont les 35 ans du magazine.</p></div></li>
-    <li class="reveal"><span class="c-n">Chapitre II</span><span class="c-year">2023</span><div><h3>Community manager</h3><p class="c-house">Paris Design District <span>· Alternance</span></p><p class="c-desc">Animation des réseaux sociaux de A à Z&nbsp;: ligne éditoriale, création et publication des contenus, shootings photo, vidéos, suivi de la communauté.</p></div></li>
-    <li class="reveal"><span class="c-n">Chapitre I</span><span class="c-year">2020 — 2022</span><div><h3>Chargée de communication</h3><p class="c-house">Maison Pierre <span>· Stage &amp; alternance</span></p><p class="c-desc">Création de contenus, conception de sites vitrines pour les commerciaux, relation commerciale.</p></div></li>
+    <li class="reveal"><span class="c-n">Chapitre III</span><span class="c-year">Janv. 2023 — Déc. 2024</span><div><h3>Chargée d'édition et de communication</h3><p class="c-house">Propriétés le Figaro <span>· Alternance</span></p><ul class="c-tasks"><li>Coordination du magazine, de sa conception à sa réalisation finale</li><li>Distribution et promotion du magazine</li><li>Restructuration de la ligne éditoriale des réseaux sociaux</li><li>Gestion des partenariats</li><li>Création de supports print et digitaux</li><li>Organisation et coordination d'événements de prestige</li></ul></div></li>
+    <li class="reveal"><span class="c-n">Chapitre II</span><span class="c-year">2023</span><div><h3>Community manager</h3><p class="c-house">Paris Design District <span>· Alternance</span></p><ul class="c-tasks"><li>Gestion des réseaux sociaux</li><li>Ligne éditoriale et calendrier de publication</li><li>Création et publication des contenus</li><li>Shootings photo et vidéos</li><li>Animation de la communauté</li></ul></div></li>
+    <li class="reveal"><span class="c-n">Chapitre I</span><span class="c-year">2020 — 2022</span><div><h3>Chargée de communication</h3><p class="c-house">Maison Pierre <span>· Stage &amp; alternance</span></p><ul class="c-tasks"><li>Création de contenus</li><li>Conception de sites vitrines pour les commerciaux</li><li>Relation commerciale</li></ul></div></li>
   </ol>
   <a class="next-chap" href="#savoir-faire"><span class="next-chap__k">Partie suivante · 05</span><span class="next-chap__t">Expertises</span><span class="next-chap__a" aria-hidden="true">↓</span></a>
 </section>
@@ -1091,7 +1162,7 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
 <!-- ================= P.10 LE DOSSIER ================= -->
 <section id="dossier" class="page case" data-page="10" data-title="Sur le terrain">
   <header class="folio"><span>Sur le terrain</span><span>p. 10 — 13</span></header>
-  <p class="kicker reveal">Retour d'expérience · Propriétés le Figaro · 2023 — 2025</p>
+  <p class="kicker reveal">Retour d'expérience · Propriétés le Figaro · 2023 — 2024</p>
   <h2 class="case__title reveal">Instagram,<br><em>la métamorphose</em></h2>
   <p class="case__role reveal"><span>Mon rôle</span>Définir la ligne éditoriale, créer et planifier les contenus, harmoniser l'identité visuelle et suivre les performances chaque mois.</p>
   <div class="case__figures">
@@ -1156,9 +1227,7 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
     <a class="contact__mail" href="mailto:lauryngiordana@gmail.com">lauryngiordana@gmail.com</a>
   <div class="contact__row">
     <a href="CV-Lauryn-Giordana.pdf" target="_blank" rel="noopener">Télécharger le CV ↗</a>
-    <!-- LinkedIn : remplace l'adresse et retire les balises de commentaire
-    <a href="https://www.linkedin.com/in/TON-PROFIL" target="_blank" rel="noopener">LinkedIn ↗</a>
-    -->
+    <a href="https://www.linkedin.com/in/lauryn-giordana-67519519b" target="_blank" rel="noopener">LinkedIn ↗</a>
   </div>
   </div>
 </section>
@@ -1212,6 +1281,14 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
       <ul class="perso__tags"><li>Feuilleter des magazines</li><li>Voyager</li></ul>
       <p class="perso__text" style="margin-top:14px">Deux façons de m'inspirer : les pages d'un beau magazine, et les ailleurs qu'on découvre en voyage.</p>
     </section>
+  </div>
+  <div class="perso__foot">
+    <p class="perso__foot-label">Échangeons</p>
+    <div class="perso__links">
+      <a href="mailto:lauryngiordana@gmail.com">lauryngiordana@gmail.com</a>
+      <a href="https://www.linkedin.com/in/lauryn-giordana-67519519b" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="CV-Lauryn-Giordana.pdf" target="_blank" rel="noopener">Mon CV ↗</a>
+    </div>
   </div>
 </dialog>
 
@@ -1300,6 +1377,16 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
   const setTopH = () => topEl && document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
   setTopH(); window.addEventListener('resize', setTopH); if (document.fonts) document.fonts.ready.then(setTopH);
 
+  // Menu mobile
+  const menuBtn = document.querySelector('.nav__menu');
+  const menuList = document.getElementById('menu-list');
+  if (menuBtn && menuList) {
+    const setMenu = (open) => { menuList.classList.toggle('is-open', open); menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    menuBtn.addEventListener('click', () => setMenu(!menuList.classList.contains('is-open')));
+    menuList.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
+
   // Onglets de chapitres : onglet actif, compteur, progression
   const tabLinks = [...document.querySelectorAll('.tabs__list a')];
   const chapNum = document.querySelector('[data-chap-num]');
@@ -1316,7 +1403,7 @@ button.dial__photo:hover .dial__hint{transform:scale(1.15) rotate(90deg)}
       tabLinks.forEach((a, i) => {
         a.classList.toggle('is-active', i === idx);
         a.classList.toggle('is-done', i < idx);
-        if (i === idx) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
+        if (i === idx) { a.setAttribute('aria-current', 'true'); if (getComputedStyle(a.parentElement).flexDirection === 'row' && a.parentElement.scrollWidth > a.parentElement.clientWidth) a.parentElement.scrollTo({ left: a.offsetLeft - a.parentElement.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' }); }
         else a.removeAttribute('aria-current');
       });
       if (chapNum) chapNum.textContent = String(idx + 1).padStart(2, '0');
