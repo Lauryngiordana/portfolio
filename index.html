@@ -1038,7 +1038,7 @@ em{font-family:var(--serif);font-weight:400}
   };
   window.addEventListener('scroll', tocFirst, { passive: true });
 
-  // Bandeaux compétences : défilement continu, accéléré par le scroll, ralenti au survol
+  // Bandeaux compétences : défilement lent et constant, ralenti au survol
   const rows = [...document.querySelectorAll('.skillband__row')].map((row) => {
     const track = row.querySelector('.skillband__track');
     track.innerHTML += track.innerHTML; // boucle sans couture
@@ -1049,13 +1049,10 @@ em{font-family:var(--serif);font-weight:400}
     r.row.addEventListener('mouseenter', () => { r.slow = true; });
     r.row.addEventListener('mouseleave', () => { r.slow = false; });
   });
-  let lastY = window.scrollY, boost = 0;
   const bandLoop = () => {
-    const y = window.scrollY, dy = y - lastY; lastY = y;
-    boost += (Math.min(40, Math.abs(dy)) - boost) * 0.1;
     rows.forEach((r) => {
       const half = r.track.scrollWidth / 2;
-      const speed = r.slow ? 0.15 : 0.6 + boost * 0.35;
+      const speed = r.slow ? 0.12 : 0.3;
       r.x += speed * r.dir;
       if (r.x <= -half) r.x += half;
       if (r.x > 0) r.x -= half;
