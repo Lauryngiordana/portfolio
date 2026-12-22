@@ -1725,6 +1725,16 @@ body{background:#fff}
 .page.bk .bk__grid{justify-content:center !important}
 .page.bk .bk__img{aspect-ratio:4/5 !important;height:auto !important}.page.bk .bk__img img{width:100%;height:100%;object-fit:cover}
 
+/* Bulle contact avec photo */
+.pill.pill--avatar{width:62px;height:62px;padding:0 !important;border-radius:50% !important;border:2px solid #fff;background:#ece8ea;box-shadow:0 10px 28px rgba(18,16,18,.25),0 0 0 1px rgba(92,33,73,.25);overflow:visible;gap:0;justify-content:center}
+.pill--avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;filter:grayscale(1)}
+.pill--avatar .pill__dot{position:absolute;right:1px;bottom:3px;width:13px;height:13px;border:2px solid #fff;background:var(--plum)}
+.pill--avatar .pill__tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-6px,-50%);white-space:nowrap;background:var(--ink);color:#fff;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.pill--avatar .pill__tip::before{content:"";position:absolute;left:-4px;top:50%;width:8px;height:8px;background:var(--ink);transform:translateY(-50%) rotate(45deg)}
+.pill--avatar:hover,.pill--avatar:focus-visible{background:#ece8ea;transform:scale(1.06)}
+.pill--avatar:hover .pill__tip,.pill--avatar:focus-visible .pill__tip,.pill--avatar.is-hint .pill__tip{opacity:1;transform:translate(0,-50%)}
+.pill--avatar{transition:transform .3s var(--ease)}
+
 </style>
 </head>
 <body>
@@ -2051,7 +2061,7 @@ body{background:#fff}
     </div>
   </div>
 </aside>
-<button class="pill" type="button" aria-label="Ouvrir la bannière de contact" hidden><span class="pill__dot" aria-hidden="true"></span>Me contacter</button>
+<button class="pill pill--avatar" type="button" aria-label="Me contacter" hidden><img src="data:image/webp;base64,UklGRloKAABXRUJQVlA4IE4KAADwMgCdASqgAKAAPm0wlEckIqIhJnWc4IANiWkAFI3+D/5XxJ82nxKZccb9iJCGQDbQwBbtGmq0AP0f6PGjF65NE42uQG1zWSG+GgloWTFN/+N9lUj2dOvbKp64eR+yLqDhrZ59AvZrxJuddDGwEmmNeTQPy3VJga2d8wGmpMcrEGi8VcYmnetNLZOCk3auOg4N6csNBCsuXMua2m/aAjqQHCsKZ9/2cOLvQGGv0cTYQeU4QC0N3qwzrecGsdCrvODH9ttT9Txv45YyYORVEgXXHYto280Gz9Nx4B79Skbp2yf+Xy5+jfFDtJLQASy4nDQCZVmixPh02k7szjW2XiMmh62pD+RrGergBO2lRRVOsifso4qJiDF4mSsC7koosVQs6c8nRbjyRf8+hehfmxXGj05O2N6/emEuSymZGV33L12nBPGi6fWxNnL9Qvhuqf3IAixGPI+SNLjkUKNq09x1ZN+slrrV8tuXoFukicNISYcMdljVdeSrAZSuZo21CREIAVw0/8OV3wbDFYkIg0XORqEFcPpQw2FaEJj8B3ZsAAD++uKDZ9TSfCejfmYtkWAuhYF2mu41XQosQEke9xTXPTisrLQpSyzEY23KOrRfaRNy6R5M1JVhJ6GW1YOzZBu3gEYZWiXKaDX1NVHMM7ETlbogJJZ8Mfk8GSydGi87cIba8GkptgL/qB8HZ2dTq+hRHEkrteaBzNXcG5hNCoaArjo0tG5w46mj1GzaXjWgCCdE5XswxL7wBeCKhTI2L2Eq1r0v1ZLALYCzctWIzLqLsSHt71lbf2NwU/W0X9oRT9p35+BPPn9KihDOZ02vmiIS1ixp3xh9OxcV26TG1qkaVV9BgWg5sTyTj+LE/ZWGxHX9N+K9AVi4hNQaabBFn61/rHz5LYejbg+qaIqLKFmX/jcOaYzh7J7QR25w6Wd5oCVszibbiPgN24JnfI2zx1xLykCdcrVK2K9G8tYhgnMuNCoQJRMJB3clE6FGV1GwvHEvWyNuQRy+DKhYEd2sFU7XwLHXRLNFsrxa3ZzvNQ4Og6fU5TmKRKXvjxRZpn+4BFo36Kr1zoYJQI+HUxh4Gl2Pp1PH781GZzSQ2dUknoNmEIwjKO4j9l/DffcgHgpk1vXj011fHjfErEtZ+w6U1aCfIjF6FFha7/98FYRMoG3oKu9wQ2XyiKo7TBZjajZrgmobCuV/gh3bnxdD9tzpRdfYoz60/TFuvInstdnAUAf0F+QxBdvDtB7lPqbQvtGHLSwrIYgzXlygnheuBMvtSBaraQScODow6IWSlXJoz1lUmWFCex2O5qZnHs3uNdleC+8rNmZK3rf2HvJdKH1U3RWbe67tD2lBpZh+OdBRCzz4rLMChoWXE8r7v4BVth3PH4cjXLvDwNoIYM1aK9b4fOhqr2/ov/bZusJMcLaQ3YoS7eUxjnFGhqQGHToFV5SBf1RZU0i3q4J9Mdsi4HJFAH5xame/8a4+Ey5b6G8gQedUX1otG2cR+X9iqIP4jUYoVKW0P4Gufq/Jm7Tduh6UHLOLu4HxafIjx88zSh00P6Glwy6Fj5Jztk5k0cyFzVaqFRQpA3/xdR9sBDc/mjgKUZTYTALQfMrFyB0MCadJspPvz5Bg37ViuYpvZYhSC3WMtuyUYZDwB7DwncQwlpyLDEKvQdMSQH9j6+aWBGFB1F5x6aKT7csmudVdd1IDpqAA0iP6FpQvjYgp7nTVKm7FFL9VusbZ0QnkZ7bQMSjiSFo73vX9GcvyMaOPZPBt3Cp9NsnO9QK0uKbotDjAT46PsSAFWw1lel7FwBzrfXA3OBy3wJhUiKHTkVVrz27ENzq1ujh9t5K748WSEWkXdUAP9r/piu24B6XGv8vZRnO+Qc+yWXo88zK9xCmMSOwhWAwhqQ9yUthmUnhdCZUxyCScu5OP7LvWvEOI8ckUOO19DAz3rdNskSVqeIO4OgXPu+vmH0HqtVVnXXPRTCdnrpwv0cPjCoIxSe4Jfv4Vc7e/wEqzsPRu5mLOq9+UlTmdBt749GMmGjlqWkBSQXl3eebl/JE8WScnHZW7jygGMbxyK0Kg+wV2GuUoe1+LtMdtvmNWDTLZAGkYJayXzFRdawpbn5IJwPvD65Xg4NXc7kVAkWXKUFvs35E6Re+tyBqEDWizcY9t6UuAqD6cGj1kivZkxR0L2ZsbifsKWKizam2cMw371aIp0e4OTUtq8lTVJbtrz398AGR1Raw9sErv6MMWjiPX17K/okezCEVtTVfk1yxlV+VYzaQ3HLjAuiABFMDlYQXj4ikP9QE6yP61ohM26s4aPu1iYCXBe8vCURxzgBihFjvKMKpDmNpTaUwVej8EPWkF/trRcljFbH5y7tE7jSvjkACJ/7LUsCFydb1uvc6l/qiu8kTuhkimfYNx34C3J4EVT9SQr2kZj3K27l8yDQI/o2T2eGD76dTYDX5n/iY/M0fs9jGUC+bF78h6PCYrTcnKXtcXUEhUyBIR2Rayab4dL3ScSGILJ0LSZ8j7CWxSWS3fS/LsoC4+85cFDAzX/ufq4AiLNnjffOil+tr0ONCPR3NoNDEwT7Y/b3PYoqAILcRthZWNSYKX4Og+TlIYtC3c/syyCEOnb7VjsEG0rqFd/BnhWwq44IC8Tk1FXxkDu5u0eil3XQDfFhJrffJ37kSSDxoss1aJ0Noqo/VeTl5CiRHCeb6nl19vWwoOexd6kC6/PGf3z/6v9KW2viXcTTn/5GFM/w6efhvPWavxKYCHnOb89PAfY9kVvRNRJ+Hq5G2fg3H2bthlGxrPzEyT4JhmR4XvV1R0WZosrrvwf0/ywiJ7Vofs/JjvZjLRbel2xFV5D6MAsHK1xQ5AIoGqdlah2xr6r6XAA9QKPohy5lkdjuV1gkYyEh6bkkpH5Eg32d1fNsGdFirhmFqoEp7G9jP+SAgXaf2xXkZWci2WCR7aCHf1heZjRmxRFXWKXApjBLPtMTemzFzjfLHtdrD6wBddPKClT0k93J/Qq0ggxhzcVUzuNY39YBgVUJhhUyr61bIweGyfGb1rIzqHnQr/C03syHdx7p73sjc+H1Llpb3rHTtJtKikpTEIg51iF7gXnRuKKgTNOxZDDBvWZtdJFuebGPcDVylcuhdr4d9dbnhLBpQ4fhASlyQ8cwJ0Iwq5MG/eUsuhSbJuY+HYjar0FIC4h+XSJ6mWwIvzye7Fw6Hy4dhIx9Qvas9pc3uuAWIZOPemJeL1NpwEUVFWYDYEVhlOqh44g+f7Dp1Ri4lWv9SHIxi6rGZSFRn5z9fQ1Bsbcv4aaIFSQAexLcWp0OkjzwPloPASGR4t8B7zVubgVd7DtrPmhyi9LDcso0bmhBpC5lPOWrAr6qg7I/IOtDJJTqERD1eEdXf6FOSvT5HMpa22YlVQlhUzjuXhfjqbEi8a6OuGWBzVhKlAeSZ5+Q8OYgV+uhV6eyT8M+032a05umGVDEZ94mM0CJjfW99FD5Lq7Muk5rsn68pn7LBOaQBA3oW9nVUs2Rr0wgWs2IAA" data-img="img17" alt="" width="64" height="64"><span class="pill__dot" aria-hidden="true"></span><span class="pill__tip">Me contacter</span></button>
 
 <!-- Visionneuse des réalisations -->
 <dialog class="lightbox" aria-label="Réalisation agrandie">
@@ -2241,6 +2251,7 @@ body{background:#fff}
   const pillFirst = () => {
     if (window.scrollY > window.innerHeight * 0.8 && banner.hidden) {
       pill.hidden = false; window.removeEventListener('scroll', pillFirst);
+      pill.classList.add('is-hint'); setTimeout(() => pill.classList.remove('is-hint'), 3200);
     }
   };
   window.addEventListener('scroll', pillFirst, { passive: true });
