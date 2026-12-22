@@ -1563,6 +1563,10 @@ body{background:#fff}
 .page.case .folio span,.page.case .fig__arrow,.page.case .next-chap__a{color:#e8cfe0 !important}
 .page.case .case__role span,.page.case [class*="role"] span:first-child{color:#e8cfe0 !important;border-color:rgba(232,207,224,.5) !important}
 
+/* Couverture : la hauteur suit le contenu, le lien « Partie suivante » ne chevauche plus */
+.cover{height:auto !important;min-height:max(540px,calc(100vh - var(--toph,150px) - 110px))}
+#accueil > .next-chap{display:flex;margin:clamp(28px,4vh,44px) auto 0;clear:both}
+
 </style>
 </head>
 <body>
